@@ -1,0 +1,133 @@
+/* Variables CSS para gestión de colores y espaciado (Modularidad) */
+:root {
+    --color-primary: #007bff;
+    --color-secondary: #6c757d;
+    --color-background: #f8f9fa;
+    --color-text: #343a40;
+    --color-border: #ced4da;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+    --font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Base: Buenas Prácticas y Rendimiento */
+*, *::before, *::after {
+    box-sizing: border-box; /* Modelo de caja uniforme */
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alineación al inicio para mejor visualización en pantallas grandes */
+    padding-top: var(--spacing-lg);
+}
+
+/* Layout: Responsive Container */
+.container {
+    width: 95%; /* Responsive */
+    max-width: 600px; /* Ancho máximo para legibilidad */
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Componente Header */
+.header {
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.header__title {
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+/* Componente Reverser (Contenedor de la Lógica) */
+.reverser {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.reverser__label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: bold;
+}
+
+.reverser__input,
+.reverser__output {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.reverser__input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+.reverser__output {
+    min-height: 80px; /* Área de salida visible */
+    background-color: #e9ecef;
+    word-wrap: break-word; /* Manejo de cadenas largas */
+    overflow-x: auto;
+    font-family: monospace; /* Fuente monoespaciada para el resultado */
+    padding: var(--spacing-md);
+}
+
+.reverser__message {
+    font-size: 0.875rem;
+    color: green;
+    min-height: 20px; /* Evita saltos de diseño */
+}
+
+/* Componente Button (Reutilizable y Semántico) */
+.button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+/* Solo se necesita el estilo secundario para el botón de Copiar */
+.button--secondary {
+    background-color: var(--color-secondary);
+    color: white;
+}
+
+.button--secondary:hover {
+    background-color: #5a6268;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Alineación de acciones de salida */
+.reverser__output-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+/* Clase para controlar la visibilidad con JavaScript */
+.hidden {
+    display: none !important; 
+}

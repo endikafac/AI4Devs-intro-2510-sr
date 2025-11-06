@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse String App - AI4Devs</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1 class="header__title">Reversor de Cadenas 🔄</h1>
+        </header>
+
+        <section class="reverser">
+            <div class="reverser__input-group">
+                <label for="inputString" class="reverser__label">Introduce tu texto (mínimo 4 letras):</label>
+                <input 
+                    type="text" 
+                    id="inputString" 
+                    class="reverser__input" 
+                    placeholder="Ejemplo: AI4Devs"
+                    aria-label="Campo de entrada para el texto a invertir"
+                >
+            </div>
+            
+            <div id="outputGroup" class="reverser__output-group hidden">
+                <label for="outputResult" class="reverser__label">Resultado Invertido:</label>
+                <div 
+                    id="outputResult" 
+                    class="reverser__output" 
+                    role="status" 
+                    aria-live="polite"
+                >
+                    </div>
+                
+                <button id="copyButton" class="button button--secondary" disabled>
+                    Copiar 📋
+                </button>
+                <p id="copyMessage" class="reverser__message" role="alert" aria-live="assertive"></p>
+            </div>
+        </section>
+    </main>
+    
+    <script src="script.js" defer></script>
+</body>
+</html>
